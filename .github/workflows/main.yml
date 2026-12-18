@@ -36,10 +36,21 @@ jobs:
           packages: 'platform-tools'
 
 
+      
       - name: Prepare AgentX website
         run: |
           mkdir -p www
-          cp index.html www/index.html
+
+          if [ -f "index.html" ]; then
+            cp index.html www/index.html
+          elif [ -f "index.html." ]; then
+            cp "index.html." www/index.html
+          else
+            echo "ERROR: AgentX HTML file not found!"
+            ls -la
+            exit 1
+          fi
+          
 
       - name: Install Capacitor
         run: |
