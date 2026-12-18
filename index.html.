@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10121a">
+<title>AgentX AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10121a;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid #292d3b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.status {
+  color: #55d99a;
+  font-size: 12px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+h1 {
+  font-size: 29px;
+  margin-top: 35px;
+}
+
+.subtitle {
+  color: #999eaf;
+  line-height: 1.6;
+}
+
+.card {
+  background: #191d29;
+  border: 1px solid #303547;
+  border-radius: 15px;
+  padding: 17px;
+  margin-top: 20px;
+}
+
+#messages {
+  min-height: 170px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 13px;
+  border-radius: 12px;
+  margin: 12px 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.user {
+  background: #293b63;
+  margin-left: 25px;
+}
+
+.agent {
+  background: #252a37;
+  margin-right: 15px;
+}
+
+textarea {
+  width: 100%;
+  background: #10121a;
+  border: 1px solid #41475a;
+  border-radius: 10px;
+  padding: 14px;
+  color: white;
+  font-size: 15px;
+  resize: vertical;
+}
+
+button {
+  background: #7765ee;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#send {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.small {
+  color: #858b9d;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ AgentX</div>
+  <div class="status">● Prototype</div>
+</header>
+
+<main>
+
+<h1>Your personal AI agent.</h1>
+
+<p class="subtitle">
+Give AgentX a task. Your future AI agent will
+plan, research and complete tasks for you.
+</p>
+
+<div class="card">
+  <strong>Agent Workspace</strong>
+  <div id="messages">
+    <div class="message agent">
+      Hello! I'm AgentX.
+
+      I'm your autonomous AI agent prototype.
+      What task would you like to work on?
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <strong>Give AgentX a task</strong>
+  <br><br>
+
+  <textarea
+    id="task"
+    rows="3"
+    placeholder="Tell AgentX what you want done..."
+  ></textarea>
+
+  <button id="send" onclick="sendTask()">
+    Send Task →
+  </button>
+</div>
+
+<p class="small">
+AgentX v0.1 · Your personal AI workspace
+</p>
+
+</main>
+
+<script>
+function sendTask() {
+  const input = document.getElementById("task");
+  const messages = document.getElementById("messages");
+
+  const task = input.value.trim();
+
+  if (!task) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = task;
+  messages.appendChild(userMessage);
+
+  const agentMessage = document.createElement("div");
+  agentMessage.className = "message agent";
+
+  agentMessage.textContent =
+    "Task received!\n\n" +
+    "Your instruction: " + task +
+    "\n\nAI engine is not connected yet. " +
+    "That will be our next development phase.";
+
+  messages.appendChild(agentMessage);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
